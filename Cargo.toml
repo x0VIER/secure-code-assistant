@@ -1,0 +1,105 @@
+[package]
+name = "guardian"
+version = "0.1.0"
+edition = "2021"
+authors = ["Guardian Security Team"]
+description = "High-performance security analysis and vulnerability detection built with Rust"
+readme = "README.md"
+repository = "https://github.com/yourusername/guardian"
+license = "MIT"
+keywords = ["security", "vulnerability", "scanner", "static-analysis", "owasp"]
+categories = ["development-tools", "command-line-utilities"]
+
+[dependencies]
+# Command line argument parsing
+clap = "2.33.3"
+structopt = "0.3.26"
+
+# Logging
+log = "0.4.17"
+env_logger = "0.9.0"
+colored = "2.0.0"
+
+# Parsing and AST manipulation
+tree-sitter = "0.20.9"
+tree-sitter-javascript = "0.20.0"
+tree-sitter-python = "0.20.2"
+tree-sitter-java = "0.20.0"
+tree-sitter-ruby = "0.20.0"
+tree-sitter-go = "0.19.1"
+tree-sitter-rust = "0.20.3"
+tree-sitter-php = "0.19.0"
+tree-sitter-c = "0.20.2"
+tree-sitter-cpp = "0.20.0"
+tree-sitter-c-sharp = "0.20.0"
+tree-sitter-html = "0.19.0"
+tree-sitter-css = "0.19.0"
+
+# Serialization
+serde = { version = "1.0.152", features = ["derive"] }
+serde_json = "1.0.93"
+serde_yaml = "0.9.17"
+toml = "0.7.2"
+
+# Concurrency
+rayon = "1.7.0"
+crossbeam = "0.8.2"
+parking_lot = "0.12.1"
+
+# Error handling
+thiserror = "1.0.38"
+anyhow = "1.0.69"
+
+# File system operations
+walkdir = "2.3.2"
+ignore = "0.4.20"
+globset = "0.4.10"
+
+# Regular expressions
+regex = "1.7.1"
+
+# HTTP client for dependency checking
+reqwest = { version = "0.11.14", features = ["json", "blocking"] }
+url = "2.3.1"
+
+# Progress reporting
+indicatif = "0.17.3"
+
+# Testing
+tempfile = "3.4.0"
+assert_cmd = "2.0.8"
+predicates = "2.1.5"
+
+[dev-dependencies]
+criterion = "0.4.0"
+mockall = "0.11.3"
+test-case = "3.0.0"
+
+[[bench]]
+name = "scanner_benchmark"
+harness = false
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+opt-level = 3
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[features]
+default = ["all-languages"]
+all-languages = []
+javascript = []
+python = []
+java = []
+ruby = []
+go = []
+rust = []
+php = []
+cpp = []
+csharp = []
+html = []
+xml = []
